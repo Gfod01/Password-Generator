@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องสร้างรหัสผ่าน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ตัวสร้างรหัสผ่านที่ซับซ้อน</h1>
+
+        <div class="result-container">
+            <span id="password-display">คลิก 'สร้าง'</span>
+            <button id="copy-btn">คัดลอก</button>
+        </div>
+        <div id="strength-bar-container">
+            <div id="strength-label">ความแข็งแกร่ง: ตรวจสอบ...</div>
+            <div id="strength-bar"></div>
+        </div>
+        
+        <button class="btn btn-large" id="generate-btn">สร้างรหัสผ่าน</button>
+
+        <div class="settings">
+            <div class="setting">
+                <label for="length" title="กำหนดจำนวนตัวอักษรของรหัสผ่านที่ต้องการสร้าง">ความยาวรหัสผ่าน (4-20)</label>
+                <input type="number" id="length" value="12" min="4" max="20">
+            </div>
+
+            <div class="setting">
+                <label for="uppercase" title="รวมตัวอักษรพิมพ์ใหญ่ (A-Z)">รวมตัวพิมพ์ใหญ่ (A-Z)</label>
+                <input type="checkbox" id="uppercase" checked>
+            </div>
+
+            <div class="setting">
+                <label for="lowercase" title="รวมตัวอักษรพิมพ์เล็ก (a-z)">รวมตัวพิมพ์เล็ก (a-z)</label>
+                <input type="checkbox" id="lowercase" checked>
+            </div>
+
+            <div class="setting">
+                <label for="numbers" title="รวมตัวเลข (0-9)">รวมตัวเลข (0-9)</label>
+                <input type="checkbox" id="numbers" checked>
+            </div>
+
+            <div class="setting">
+                <label for="symbols" title="รวมสัญลักษณ์พิเศษต่างๆ เช่น !@#$%^">รวมสัญลักษณ์ (!@#$)</label>
+                <input type="checkbox" id="symbols">
+            </div>
+
+            <div class="setting">
+                <label for="exclude-ambiguous" title="ป้องกันตัวอักษรที่ดูคล้ายกัน เช่น I, l, 1 และ O, 0 เพื่อหลีกเลี่ยงความสับสน">
+                    ยกเว้นอักขระคล้ายกัน (l, I, 1, O, 0)
+                </label>
+                <input type="checkbox" id="exclude-ambiguous">
+            </div>
+        </div>
+
+        <div class="save-section">
+            <h2>บันทึกรหัสผ่าน</h2>
+            <input type="text" id="service-name" placeholder="ชื่อบริการ (เช่น Google, ธนาคาร)">
+            <button class="btn" id="save-password-btn">บันทึกรหัสผ่านปัจจุบัน</button>
+        </div>
+
+        <div class="saved-passwords-list">
+            <h2>รหัสผ่านที่บันทึกไว้</h2>
+            <ul id="password-list">
+                </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

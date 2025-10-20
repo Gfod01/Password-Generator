@@ -1,0 +1,239 @@
+/* Dark Mode Colors */
+:root {
+    --bg-dark: #1e1e1e; /* พื้นหลังหลัก */
+    --bg-container: #252526; /* พื้นหลังคอนเทนเนอร์ */
+    --text-light: #d4d4d4; /* สีข้อความ */
+    --text-highlight: #4ec9b0; /* สีรหัสผ่าน */
+    --ui-primary: #007acc; /* สีปุ่มหลัก */
+    --ui-secondary: #5a5a5a; /* สีปุ่มรอง */
+    --border-color: #3f3f46; /* สีเส้นขอบ */
+    --result-bg: #333337; /* พื้นหลังส่วนแสดงผล */
+}
+
+/* Global Styles */
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Consolas', 'Courier New', monospace; /* font แนว coding */
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: var(--bg-container);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); 
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+h1, h2 {
+    color: var(--ui-primary);
+    margin-bottom: 15px;
+    font-size: 1.6em;
+}
+
+h2 {
+    font-size: 1.2em;
+    margin-top: 25px;
+}
+
+/* Password Display Area */
+.result-container {
+    background-color: var(--result-bg);
+    padding: 18px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+}
+
+#password-display {
+    font-size: 1.2em;
+    word-wrap: break-word; 
+    flex-grow: 1; 
+    text-align: left;
+    padding-right: 10px;
+    color: var(--text-highlight);
+    letter-spacing: 1px;
+}
+
+/* Strength Indicator Style */
+#strength-bar-container {
+    text-align: left;
+    margin-bottom: 20px;
+    padding: 0 5px;
+}
+
+#strength-label {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+#strength-bar {
+    height: 8px;
+    border-radius: 4px;
+    width: 0%;
+    background-color: var(--ui-secondary);
+    transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+/* Settings Area */
+.settings {
+    margin-top: 25px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px dotted var(--border-color);
+}
+
+.setting:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* Inputs and Buttons */
+#length, #service-name {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    background-color: #3c3c3c;
+    color: var(--text-light);
+}
+
+#length {
+    width: 60px;
+    text-align: center;
+}
+
+#service-name {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: var(--ui-primary);
+    color: white;
+    font-size: 1em;
+    transition: background-color 0.3s;
+    width: 100%; 
+}
+
+.btn:hover {
+    background-color: #005f99;
+}
+
+.btn-large {
+    width: 100%;
+    font-size: 1.3em;
+    padding: 15px;
+}
+
+#copy-btn {
+    width: auto;
+    background-color: var(--ui-secondary);
+    padding: 8px 15px;
+    margin-left: 10px;
+    font-size: 0.9em;
+}
+
+/* Saved Passwords List (MODIFIED for 2 lines) */
+.save-section {
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+#password-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+#password-list li {
+    background-color: var(--result-bg);
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    
+    /* MODIFIED: ใช้ Flexbox เพื่อจัดเรียงส่วนรายละเอียดและส่วนปุ่มให้อยู่คนละฝั่ง */
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95em;
+}
+
+#password-list li .password-details {
+    /* MODIFIED: จัดเรียงชื่อบริการและรหัสผ่านคนละบรรทัด */
+    display: flex;
+    flex-direction: column; 
+    text-align: left;
+    flex-grow: 1; 
+    overflow: hidden;
+}
+
+#password-list li .service-name {
+    font-weight: bold;
+    color: var(--text-light);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#password-list li .password-value {
+    color: var(--text-highlight);
+    font-family: monospace;
+}
+
+#password-list li .password-actions {
+    /* จัดกลุ่มปุ่มให้อยู่ด้วยกันทางด้านขวา */
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+}
+
+/* Style for action buttons in the list */
+#password-list li .action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 1.1em;
+    transition: color 0.2s;
+}
+
+#password-list li .delete-btn { color: #f04e4e; } 
+#password-list li .delete-btn:hover { color: #ff0000; }
+
+#password-list li .copy-item-btn { color: #4ec9b0; } 
+#password-list li .copy-item-btn:hover { color: #00ff00; }
+
+#password-list li .toggle-btn { color: #ffd700; }
+#password-list li .toggle-btn:hover { color: #ffffff; }
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ui-primary); 
+}
